@@ -239,6 +239,10 @@
         {
           "title": "Aging and maintenance",
           "body": "Styling has a shelf life too. Apps redesign their profile pages; fonts get replaced; a glyph that rendered last year can vanish in a system update. The recipes here age well because they contain nothing exotic to break, but your own draft still deserves an occasional re-check: paste it into the editor after a major platform update, confirm the count, and glance at the result on a phone you did not style it on. Two minutes of maintenance protects an introduction that works on your behalf every single day."
+        },
+        {
+          "title": "Where a bio shows up besides your profile",
+          "body": "Bios do their work in more places than the profile page. Search results show the first line under your display name; follow suggestions squeeze the bio into a card small enough to sit between two buttons; a shared profile link draws a preview card on messaging apps from the same text; and a QR code on a conference badge or a market stall sends people to a page they will judge on that same introduction. Each surface clips differently — a suggestion card may keep only the first forty or so characters, a preview card wraps by width, and search bolds whichever words matched the query. The examples above are planned for the worst of these surfaces: the facts that matter sit in the first line of every one, so a clipped version still introduces you. Verify your own surfaces after pasting: search your handle logged out, share your profile link into a chat, and read the card it draws."
         }
       ]
     },
