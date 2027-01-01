@@ -41,27 +41,27 @@ export function AnalyticsLoader() {
     const tags = siteConfig.analyticsTags;
     if (!tags) return;
 
-    const window_ = window;
-    if (tags.ga4) {
-      window_.dataLayer = window_.dataLayer || [];
-      window_.gtag = window_.gtag ?? function gtag() {
-        window_.dataLayer!.push(arguments);
+    // A remount must not queue a second page view or container start.
+    if (tags.ga4 && !alreadyMounted("ss-analytics-ga4")) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () {
+        window.dataLayer!.push(arguments);
       };
-      window_.gtag("js", new Date());
-      window_.gtag("config", tags.ga4);
+      window.gtag("js", new Date());
+      window.gtag("config", tags.ga4);
       appendScript("ss-analytics-ga4", `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tags.ga4)}`);
     }
 
     if (tags.clarity) {
-      window_.clarity = window_.clarity ?? function clarity() {
-        (window_.clarity!.q = window_.clarity!.q || []).push(arguments);
+      window.clarity = window.clarity || function () {
+        (window.clarity!.q = window.clarity!.q || []).push(arguments);
       };
       appendScript("ss-analytics-clarity", `https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`);
     }
 
-    if (tags.gtm) {
-      window_.dataLayer = window_.dataLayer || [];
-      window_.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    if (tags.gtm && !alreadyMounted("ss-analytics-gtm")) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
       appendScript("ss-analytics-gtm", `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tags.gtm)}`);
     }
 
