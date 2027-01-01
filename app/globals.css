@@ -110,7 +110,7 @@
 
 /* ── Hero band behind the tool ──────────────────────────────────────────── */
 .ss-hero {
-  background: linear-gradient(150deg, #f8d8e4 0%, #fff1f6 68%);
+  background: #fbe4ee;
 }
 
 /* ── The bio editor ─────────────────────────────────────────────────────── */
@@ -176,11 +176,9 @@ textarea.ab-input {
   color: var(--text-muted);
 }
 .ab-preview {
-  background: var(--surface);
-  border: 1px solid var(--accent-line);
+  background: var(--surface-alt);
   border-radius: var(--radius);
   padding: 16px;
-  box-shadow: var(--shadow-soft);
 }
 .ab-preview[data-state="filled"] {
   animation: ab-fade-in var(--motion-med) var(--ease) both;
@@ -189,9 +187,7 @@ textarea.ab-input {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding-bottom: 10px;
   margin-bottom: 10px;
-  border-bottom: 1px dashed var(--accent-line);
 }
 .ab-preview-avatar {
   flex: none;
@@ -369,7 +365,6 @@ textarea.ab-input {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 18px;
-  box-shadow: var(--shadow-soft);
 }
 .ab-closing-action {
   margin-block-start: 16px;
@@ -378,5 +373,28 @@ textarea.ab-input {
   display: flex;
   justify-content: center;
   padding-block: 8px;
+}
+
+/* ── Reading measure and title scale ────────────────────────────────────── */
+.ss-body p,
+.ss-hero-intro p,
+.ab-side p {
+  max-inline-size: 80ch;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+main h1 {
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.375rem, 5.4vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
 }
 

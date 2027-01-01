@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "1. Start with a plain draft",
-          "body": "Input: \"tea first, sketchbooks always, probably reading right now\". Three short claims, no decoration, 52 characters. This is the version worth keeping: if the styled draft ever breaks on your device, you fall back to this plain text, which the editor keeps beside the styled one the whole time. The same three steps work on a longer draft too: a Discord About Me, a TikTok intro, or a creator bio with a contact line all take the same shape, and only the character count changes."
+          "body": "Input: a plain draft of three short claims about tea, sketchbooks and reading — 52 characters, no decoration. The editor keeps this plain version beside the styled one the whole time, so if the styled text ever breaks on your device, the words themselves are still there. The same pass works on a longer draft too: a Discord About Me, a TikTok intro, or a creator bio with a contact line all take the same shape, and only the planning count changes."
         },
         {
           "title": "2. Add structure before decoration",
@@ -31,13 +31,51 @@
         },
         {
           "title": "3. Style with restraint",
-          "body": "The styled output for this draft: \"📚 tea first · sketchbooks always · probably reading right now\". One symbol per line at the start, a middle dot as the separator, no font change. The character count reads 61, still far under the 150-character planning count this tool uses for Instagram, which bioxo.art also shows for the same field (read 2027-01-01)."
+          "body": "The styled output for this draft: \"📚 tea first · sketchbooks always · probably reading right now\". One symbol per line at the start, a middle dot as the separator, no font change. The character count reads 61, comfortably under the field's planning count, so a stricter counter on the platform has room to disagree without breaking the paste."
         },
         {
           "title": "4. Verify the copy",
-          "body": "Copy the styled text, paste it into your profile editor, save, and reopen your profile. The output above survives that round trip because plain Unicode characters and line breaks are the only things it adds. A bio built from heavier decoration often does not, which is why step 4 exists at all. If your own styled draft fails this check, the troubleshooting section below covers the usual causes. That check is the point of Aesthetic Bio Maker: a styled profile bio is only finished when it has been pasted, saved, and read back once in the app it will live in. Worked inputs like this one, with the character count checked at each step, are what the sections below go into in detail."
+          "body": "The output above survives that round trip because plain Unicode characters and line breaks are the only things it adds; a bio built from heavier decoration often does not. That check is the point of Aesthetic Bio Maker: a styled profile bio is only finished when it has been pasted, saved, and read back once in the app it will live in. If your own styled draft fails, the troubleshooting section below names the usual causes, and the table under this step is the whole pass in four checks."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The paste-and-reopen round trip, in four checks",
+        "columns": [
+          "Check",
+          "What you do",
+          "What a pass looks like"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Copy",
+              "Copy the styled text from the editor; never retype it, because retyping is where symbols get dropped.",
+              "The clipboard holds the exact styled text, symbols and line breaks included."
+            ]
+          },
+          {
+            "cells": [
+              "Paste",
+              "Paste into the bio field of your profile editor and read the field's own counter.",
+              "The field's count agrees with the editor's count, with room to spare."
+            ]
+          },
+          {
+            "cells": [
+              "Save and reopen",
+              "Save, close the profile, then open it again the way a visitor sees it.",
+              "Every line reads the way you wrote it, in the order you wrote it."
+            ]
+          },
+          {
+            "cells": [
+              "Read aloud",
+              "Read the saved bio out loud once before you call it finished.",
+              "Nothing to stumble over: the lines still sound like your bio."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "style-tradeoffs",
@@ -50,7 +88,7 @@
         },
         {
           "title": "Symbols carry meaning only where readers agree on it",
-          "body": "A star, a heart, or a middle dot reads as decoration or separation on every device. Rarer symbols render as an empty box on older phones and in some apps, and there is no preview that can prove how one specific device draws a character. Test the exact symbol on the device you post from before you commit a line to it. When a symbol fails that test, replacing it with a plainer one costs almost nothing visually and removes the risk completely, which is why a plain-leaning style is the default an aesthetic bio maker built around saves should recommend."
+          "body": "A star, a heart, or a middle dot reads as decoration or separation on every device. Rarer symbols render as an empty box on older phones and in some apps, and no preview can prove how one specific device draws a character. Test the exact symbol on the phone you post from; if it fails there, a plainer replacement costs almost nothing visually and removes the risk."
         },
         {
           "title": "Density: less survives more",
@@ -60,7 +98,59 @@
           "title": "Keep the plain version",
           "body": "The editor always keeps your original draft untouched beside the styled result. That is the fallback: if a platform strips your style after save, you restore the plain version in one paste instead of rewriting the bio from memory."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Common symbols, and what to watch for",
+        "columns": [
+          "Symbol",
+          "Reads as",
+          "Watch out for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "· middle dot",
+              "A separator between ideas on one line",
+              "None — it is ordinary punctuation everywhere"
+            ]
+          },
+          {
+            "cells": [
+              "★ star",
+              "A highlight at the front of a line",
+              "A few older apps draw a hollow outline instead"
+            ]
+          },
+          {
+            "cells": [
+              "♥ heart",
+              "Warmth, a favourite",
+              "Reads as personal taste, not as professional"
+            ]
+          },
+          {
+            "cells": [
+              "→ arrow",
+              "A pointer to what comes next",
+              "Long ornamental arrows are less reliable"
+            ]
+          },
+          {
+            "cells": [
+              "✓ check",
+              "Confirmed, included",
+              "Its look-alike variants render differently per device"
+            ]
+          },
+          {
+            "cells": [
+              "✨ sparkle",
+              "A light accent at a line's start",
+              "One emoji can count as more than one character"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "count-and-layout",
@@ -69,7 +159,7 @@
       "steps": [
         {
           "title": "Counts differ because they measure different things",
-          "body": "The editor counts characters, but your profile may count them differently: some apps treat one symbol as one character, others as several, and emoji can count as more than one. Leave headroom. If the field allows 150 characters, aim to finish styling around 140 so a stricter count on the platform cannot reject the paste. The count in Aesthetic Bio Maker is a planning number, not a verdict: it tells you how much room a draft has before styling, so the styled version still fits whichever counter your profile app applies."
+          "body": "The editor counts characters, but your profile may count them differently: some apps treat one symbol as one character, others as several, and emoji can count as more than one. Leave headroom: finish styling a few characters under the field's own limit, so a stricter count on the platform cannot reject the paste. The count in Aesthetic Bio Maker is a planning number, not a verdict: it tells you how much room a draft has before styling, so the styled version still fits whichever counter your profile app applies."
         },
         {
           "title": "Line breaks are the layout that survives",
@@ -91,7 +181,7 @@
           {
             "cells": [
               "Instagram",
-              "150 characters, the planning count bioxo.art also uses for this field (read 2027-01-01)",
+              "150 characters, the planning count bioxo.art also uses for this field",
               ""
             ],
             "status": "working",
@@ -135,8 +225,7 @@
             "observedAt": "2027-01-01",
             "sourceUrl": "https://bioxo.art/"
           }
-        ],
-        "lastCheckedAt": "2027-01-01"
+        ]
       }
     },
     {
@@ -215,6 +304,46 @@
     {
       "question": "Can I use a fancy font for my whole bio?",
       "answer": "You can, but look-alike lettering may be skipped or garbled by screen readers and can render as boxes on some devices. Styling one or two lines and leaving the rest in plain letters keeps the profile readable for everyone, which is what the style-tradeoffs section is about."
+    },
+    {
+      "question": "Can I style my display name too?",
+      "answer": "Yes. Most apps count the display name — the line above your handle on Instagram, the nickname in Discord, the name field on X — against the same character rules as the bio, and the styled text an aesthetic bio maker produces pastes into any of them. Display names are shorter than bios, so decorate even more lightly there: one symbol at the front is usually enough. On Discord, a nickname change in a server often needs a moderator's approval, and a name crowded with decorations is harder for other members to mention or search. Style the name once, check how it reads in the member list, and leave it alone after that."
+    },
+    {
+      "question": "What are the look-alike letters?",
+      "answer": "Some of the fancy lettering you see in bios is not a font at all. It is made of look-alike characters — separate Unicode symbols drawn to resemble ordinary letters, such as the mathematical alphanumeric block or small capitals. The Unicode Consortium publishes a confusables list of characters that are easily mistaken for one another, which is the same reason screen readers stumble over them: see [the Unicode confusables data](https://www.unicode.org/public/security/latest/confusables.txt). Use this lettering sparingly — a word or two at most — and keep the rest of the profile in ordinary letters."
+    },
+    {
+      "question": "Does the editor work offline?",
+      "answer": "Once the page has loaded, yes. The styling, the preview, the character count, and the download all run locally on your device, so a dropped connection does not interrupt them. You need the network to open the site in the first place and to load it again after closing the tab, and the share sheet hands the text to an app that may need a connection of its own. Nothing you type is sent anywhere, online or off."
+    },
+    {
+      "question": "Why does the count change when I switch styles?",
+      "answer": "Each style adds characters of its own. A middle dot is one character, an emoji can count as one or two depending on how the app treats combined sequences, and every added line break counts too. Switching from Dots only to Light symbols trades a few characters for a picture at the front of each line, and Plain shows the baseline. Watch the counter while you switch and you can see exactly what each look costs before you copy anything."
+    },
+    {
+      "question": "Do line breaks survive everywhere?",
+      "answer": "Instagram keeps line breaks in the profile bio, and so do TikTok and Discord in their profile fields, but comment boxes and some in-app descriptions collapse them. The safest habit is the paste-and-reopen check described above: save the bio, close and reopen the profile, and read it back. If your lines come back joined, the field you used collapses breaks — move the separation into the words themselves, as the dots in a styled line already do."
+    },
+    {
+      "question": "How does Aesthetic Bio Maker pick the emoji for a line?",
+      "answer": "The editor matches words in each line against a fixed list of interests — reading, drawing, music, coffee, plants, pets, code, travel, and more — and puts the first matching emoji at the front of that line. Nothing is looked up online, so the same draft always produces the same result. If a line names two interests, the emoji of the one the list reaches first wins; if nothing matches, the line gets one of a few neutral symbols. Rewording the interest in a plain, everyday word usually brings up the emoji you wanted."
+    },
+    {
+      "question": "Can I style the bio for a business profile?",
+      "answer": "Yes, and the same restraint applies. A business profile usually needs the facts first — what it sells, where it is, and when it is open — so keep those lines plain and readable, and let decoration carry the personality: one symbol per line, a separator between facts, and no look-alike lettering on the line that states what the business does. Lines that list hours or a location tend to be the longest, so check the counter after styling them."
+    },
+    {
+      "question": "Which symbols are the safest to use?",
+      "answer": "The ones every device already knows how to draw: the middle dot, the star, the heart, the check mark, and the plain arrow render correctly on almost any phone made in the last decade. A very new emoji can show as a box on an older device for a year or so after it is added to Unicode. Rare decorative symbols — arrows with tails, ornate stars, stylized brackets — are the ones to test before you commit, and an empty box on the oldest phone you can find is your signal to swap."
+    },
+    {
+      "question": "How is this different from a font generator site?",
+      "answer": "A font generator hands you styled text and stops there. This editor keeps the plain draft beside the styled result, counts characters, previews the line layout, and walks through the paste-and-reopen check that decides whether the style survives a real profile save. It also runs entirely on your device: no install, no account, and no clipboard handed to a server you cannot see."
+    },
+    {
+      "question": "Can I fix a bio that already looks wrong in my profile?",
+      "answer": "Yes. Copy the plain draft from the editor, paste it over the broken version to reset, then restyle one line at a time, saving and reopening after each change so you know exactly which line the platform dropped. The troubleshooting list above covers the usual culprits: collapsed line breaks, undrawn symbols, and a stricter character counter. Once a styled version passes the paste-and-reopen check twice in a row, it almost certainly keeps passing."
     },
     {
       "question": "Who runs this site?",

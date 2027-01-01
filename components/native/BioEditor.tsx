@@ -261,35 +261,6 @@ export default function BioEditor({ t }: { t: UiStrings }): ReactNode {
               </button>
             ) : null}
           </div>
-          <Fields columns={2}>
-            <Field label={t.styleLabel} htmlFor="ab-style">
-              <select
-                id="ab-style"
-                data-tool-input="style"
-                className="ab-input"
-                value={style}
-                onChange={(event) => setStyle(event.target.value as BioStyle)}
-              >
-                <option value="light-symbols">{t.styleLightSymbols}</option>
-                <option value="dots-only">{t.styleDotsOnly}</option>
-                <option value="plain">{t.stylePlain}</option>
-              </select>
-            </Field>
-            <Field label={t.platformLabel} htmlFor="ab-platform">
-              <select
-                id="ab-platform"
-                data-tool-input="platform"
-                className="ab-input"
-                value={platform}
-                onChange={(event) => setPlatform(event.target.value as BioPlatform)}
-              >
-                <option value="instagram">{t.platformInstagram}</option>
-                <option value="tiktok">{t.platformTikTok}</option>
-                <option value="discord">{t.platformDiscord}</option>
-                <option value="x">{t.platformX}</option>
-              </select>
-            </Field>
-          </Fields>
           <details
             className="ss-tool-more"
             open={optionsOpen || pastedBack.trim().length > 0}
@@ -297,6 +268,35 @@ export default function BioEditor({ t }: { t: UiStrings }): ReactNode {
           >
             <summary>{t.moreOptions}</summary>
             <div className="ab-options">
+              <Fields columns={2}>
+                <Field label={t.styleLabel} htmlFor="ab-style">
+                  <select
+                    id="ab-style"
+                    data-tool-input="style"
+                    className="ab-input"
+                    value={style}
+                    onChange={(event) => setStyle(event.target.value as BioStyle)}
+                  >
+                    <option value="light-symbols">{t.styleLightSymbols}</option>
+                    <option value="dots-only">{t.styleDotsOnly}</option>
+                    <option value="plain">{t.stylePlain}</option>
+                  </select>
+                </Field>
+                <Field label={t.platformLabel} htmlFor="ab-platform">
+                  <select
+                    id="ab-platform"
+                    data-tool-input="platform"
+                    className="ab-input"
+                    value={platform}
+                    onChange={(event) => setPlatform(event.target.value as BioPlatform)}
+                  >
+                    <option value="instagram">{t.platformInstagram}</option>
+                    <option value="tiktok">{t.platformTikTok}</option>
+                    <option value="discord">{t.platformDiscord}</option>
+                    <option value="x">{t.platformX}</option>
+                  </select>
+                </Field>
+              </Fields>
               <Field label={t.pasteBackLabel} htmlFor="ab-paste-back">
                 <textarea
                   id="ab-paste-back"
@@ -336,9 +336,7 @@ export default function BioEditor({ t }: { t: UiStrings }): ReactNode {
           <p className="ab-preview-caption">{t.previewCaption}</p>
           <div className="ab-count-row">
             <p className="ab-count" aria-live="polite" data-over={overLimit ? "true" : undefined}>
-              {platform === "instagram"
-                ? formatMessage(t.countOfLimit, { count, limit: INSTAGRAM_PLANNING_LIMIT })
-                : formatMessage(t.countOnly, { count })}
+              {formatMessage(t.countOnly, { count })}
             </p>
             {platform === "instagram" ? (
               <div className={overLimit ? "ab-ribbon ab-ribbon-over" : "ab-ribbon"} aria-hidden="true">
@@ -349,10 +347,11 @@ export default function BioEditor({ t }: { t: UiStrings }): ReactNode {
             ) : null}
           </div>
           <p className="ab-hint">{t.countNote}</p>
-          <div className="ab-actions">
-            <PrimaryAction onClick={copyStyled} disabled={!styled} hint={!styled ? t.copyHint : undefined}>
-              {copied ? t.copied : t.copy}
-            </PrimaryAction>
+          {hasResult ? (
+            <div className="ab-actions">
+              <PrimaryAction onClick={copyStyled}>
+                {copied ? t.copied : t.copy}
+              </PrimaryAction>
             <a
               className="ss-secondary ab-action"
               href={downloadUrl}
@@ -370,6 +369,7 @@ export default function BioEditor({ t }: { t: UiStrings }): ReactNode {
               </button>
             ) : null}
           </div>
+          ) : null}
         </div>
       }
     />

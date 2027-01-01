@@ -38,7 +38,15 @@ function LimitsTable({ table, t }: { table: PageTable; t: UiStrings }) {
                           : row.status === "unconfirmed"
                             ? t.statusUnconfirmed
                             : row.status
-                        : cell}
+                        : renderCopy(cell)}
+                      {cellIndex === row.cells.length - 1 && row.sourceUrl ? (
+                        <>
+                          {" "}
+                          <a className="ss-source-link" href={row.sourceUrl} data-prose-link="" rel="nofollow noopener" target="_blank">
+                            source
+                          </a>
+                        </>
+                      ) : null}
                     </td>
                   );
                 })}
@@ -70,7 +78,7 @@ function HomeSection({ section, next, t }: { section: PageSection; next?: PageSe
           lead={section.body}
           aside={
             next ? (
-              <div className="ab-side">
+              <div className="ab-side" id={next.id}>
                 <h3>{next.title}</h3>
                 <p>{next.body}</p>
                 {next.steps ? <Points items={next.steps} /> : null}
@@ -79,6 +87,7 @@ function HomeSection({ section, next, t }: { section: PageSection; next?: PageSe
           }
         >
           <Points items={steps} ordered />
+          {section.table ? <LimitsTable table={section.table} t={t} /> : null}
         </Section>
       );
     case "count-and-layout":
@@ -129,7 +138,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <HeroTool id="tool" title={content.h1} intro={content.heroText}>
-          <BioEditor t={t} />
+          <div data-capability="">
+            <BioEditor t={t} />
+          </div>
         </HeroTool>
         {body.map((section, index) => {
           // The approved pairing ("worked-example-beside-style-trade-offs")
