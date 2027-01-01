@@ -61,3 +61,19 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6aca9547-1c1-aesthetic-bio-m.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+# Contact storage (migrations/0001_init.sql, table shipsite_contact_messages) is
+# blocked on the owner's Cloudflare account: the Workers Free plan is at its D1
+# database limit (create refused 2027-01-01), so no database can be created yet.
+# When the owner frees a slot or upgrades, create aesthetic-bio-maker-preview and
+# aesthetic-bio-maker-production, un-comment these bindings, and apply the
+# migration to both: npx wrangler d1 migrations apply DB --env preview --remote
+# (then again with --env production).
+# [[env.preview.d1_databases]]
+# binding = "DB"
+# database_name = "aesthetic-bio-maker-preview"
+# migrations_dir = "migrations"
+# [[env.production.d1_databases]]
+# binding = "DB"
+# database_name = "aesthetic-bio-maker-production"
+# migrations_dir = "migrations"

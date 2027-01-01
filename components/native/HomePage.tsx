@@ -54,6 +54,11 @@ function LimitsTable({ table, t }: { table: PageTable; t: UiStrings }) {
   );
 }
 
+/** Which home composition carries the section after it as its side column, so that section is not repeated below it. */
+function carriesSideColumn(section: PageSection) {
+  return section.id === "worked-example";
+}
+
 function HomeSection({ section, next, t }: { section: PageSection; next?: PageSection; t: UiStrings }) {
   const steps = section.steps ?? section.items ?? [];
   switch (section.id) {
@@ -97,7 +102,7 @@ function HomeSection({ section, next, t }: { section: PageSection; next?: PageSe
               <details key={step.title}>
                 <summary>{step.title}</summary>
                 <div className="ab-trouble-body">
-                  <p>{step.body}</p>
+                  <p>{renderCopy(step.body)}</p>
                 </div>
               </details>
             ))}
@@ -126,9 +131,14 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         <HeroTool id="tool" title={content.h1} intro={content.heroText}>
           <BioEditor t={t} />
         </HeroTool>
-        {body.map((section, index) => (
-          <HomeSection key={section.id} section={section} next={body[index + 1]} t={t} />
-        ))}
+        {body.map((section, index) => {
+          // The approved pairing ("worked-example-beside-style-trade-offs")
+          // makes the section after the worked example its side column; that
+          // section is then not repeated as its own block below.
+          const previous = body[index - 1];
+          if (previous && carriesSideColumn(previous)) return null;
+          return <HomeSection key={section.id} section={section} next={body[index + 1]} t={t} />;
+        })}
         {content.faq?.length ? (
           <Section id="faq" title={t.faqHeading}>
             <Faq items={content.faq} />
@@ -156,4 +166,22 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteFooter config={config} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

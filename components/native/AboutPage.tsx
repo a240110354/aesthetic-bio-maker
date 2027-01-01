@@ -20,7 +20,7 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
                   {(section.items ?? []).map((item) => (
                     <article key={item.title} className="ab-not-card">
                       <h3>{item.title}</h3>
-                      <p>{item.body}</p>
+                      <p>{renderCopy(item.body)}</p>
                     </article>
                   ))}
                 </Cards>
@@ -50,4 +50,22 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
       <SiteFooter config={config} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }
