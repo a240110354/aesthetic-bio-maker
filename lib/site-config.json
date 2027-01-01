@@ -730,5 +730,8 @@
       ]
     }
   ],
-  "footerNote": "Aesthetic Bio Maker is an independent site run by its owner, with no affiliation to Instagram, TikTok, Discord, X, or any other platform named here."
+  "footerNote": "Aesthetic Bio Maker is an independent site run by its owner, with no affiliation to Instagram, TikTok, Discord, X, or any other platform named here.",
+  "analyticsTags": {
+    "ga4": "G-X15XX0Q8S7"
+  }
 }

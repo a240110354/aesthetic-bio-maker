@@ -208,6 +208,15 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** The owner's measurement tags, kept current by Shipsite. Rendered by the
+   *  site's own AnalyticsLoader on the production build only. */
+  analyticsTags?: {
+    ga4?: string | null;
+    gtm?: string | null;
+    clarity?: string | null;
+    cloudflare?: string | null;
+    plausible?: { src?: string | null; domain?: string | null } | null;
+  } | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
