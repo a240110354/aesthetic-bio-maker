@@ -1,19 +1,25 @@
-// The site's own analytics loader. Shipsite keeps the owner's tags current in
-// lib/site-config.json (analyticsTags); the tag ids are public identifiers
-// (owner-accounts.md), nothing secret is hardcoded here. The component renders
-// nothing: in a production build it appends each configured tag's script to
-// <head> once, after writing the vendor bootstrap as ordinary code (never
-// script text, so the CSP manifest needs no hash for it). On a preview build
-// the effect exits before anything is appended.
+// Public tag IDs are static build inputs, independent of the events API.
+// Bootstrap vendors as ordinary code, without inline scripts or CSP changes.
 "use client";
 
 import { useEffect } from "react";
 import { siteConfig } from "@/lib/site-config";
+import { mayReport } from "@/lib/shipsite-events";
+import measurementMode, { firstPartyOnly } from "@/lib/shipsite-measure-mode";
+
+const tags = {
+  ...siteConfig.analyticsTags,
+  ga4: siteConfig.analyticsTags?.ga4?.trim() || "G-X15XX0Q8S7",
+};
+const gaDisableKey = `ga-disable-${tags.ga4}` as const;
+let declined = false;
+let pausedByLoader = false;
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    [key: `ga-disable-${string}`]: boolean | undefined;
     clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
   }
 }
@@ -35,18 +41,53 @@ function appendScript(id: string, src: string, attributes: Record<string, string
   document.head.appendChild(script);
 }
 
+function ga4Mounted(): boolean {
+  if (alreadyMounted("ss-analytics-ga4")) return true;
+  return Array.from(document.scripts).some(({ src }) =>
+    src.startsWith("https://www.googletagmanager.com/gtag/js?") &&
+    new URL(src).searchParams.get("id") === tags.ga4,
+  );
+}
+
 export function AnalyticsLoader() {
-  useEffect(() => {
-    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
-    const tags = siteConfig.analyticsTags;
-    if (!tags) return;
+  function syncTags(event?: Event) {
+    if (event) declined = (event as CustomEvent).detail !== true;
+    // The kit owns measurement mode, session consent, DNT and GPC.
+    if (declined || !mayReport()) {
+      if (ga4Mounted() && !window[gaDisableKey]) {
+        window[gaDisableKey] = true;
+        pausedByLoader = true;
+      }
+      return;
+    }
+    if (pausedByLoader) {
+      window[gaDisableKey] = false;
+      pausedByLoader = false;
+    }
 
     // A remount must not queue a second page view or container start.
-    if (tags.ga4 && !alreadyMounted("ss-analytics-ga4")) {
+    if (!window[gaDisableKey] && !ga4Mounted()) {
       window.dataLayer = window.dataLayer || [];
       window.gtag = window.gtag || function () {
+        if (arguments[0] === "event") {
+          if (declined || !mayReport() || window[gaDisableKey]) return;
+          // Never mutate the kit's first-party payload or queue build markers.
+          const props = { ...arguments[2] };
+          delete props.site_version_id;
+          delete props.site_commit_sha;
+          arguments[2] = props;
+        }
         window.dataLayer!.push(arguments);
       };
+      if (measurementMode === "aggregate") {
+        // Anonymous counts must not enable analytics or advertising cookies.
+        window.gtag("consent", "default", {
+          analytics_storage: "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        });
+      }
       window.gtag("js", new Date());
       window.gtag("config", tags.ga4);
       appendScript("ss-analytics-ga4", `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tags.ga4)}`);
@@ -82,6 +123,15 @@ export function AnalyticsLoader() {
         // An invalid Plausible address contributes no tag.
       }
     }
+  }
+
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" || firstPartyOnly ||
+        window.location.origin !== "https://aesthetic-bio-maker.a240110354.workers.dev") return;
+
+    syncTags();
+    window.addEventListener("shipsite:analytics-consent", syncTags);
+    return () => window.removeEventListener("shipsite:analytics-consent", syncTags);
   }, []);
   return null;
 }
