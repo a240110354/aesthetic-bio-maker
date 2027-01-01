@@ -22,7 +22,8 @@ export async function GET(): Promise<Response> {
       if (inline(section.body)) lines.push(inline(section.body), "");
       for (const item of section.items ?? []) lines.push(`- ${inline(item.title)}${inline(item.body) ? `: ${inline(item.body)}` : ""}`);
       for (const step of section.steps ?? []) lines.push(`- ${inline(step.title)}${inline(step.body) ? `: ${inline(step.body)}` : ""}`);
-      if ((section.items ?? []).length || (section.steps ?? []).length) lines.push("");
+      for (const example of section.examples ?? []) lines.push(`- ${inline(example.platform)} (${inline(example.style)}, ${example.count} characters): ${inline(example.bio)} — ${inline(example.note)}`);
+      if ((section.items ?? []).length || (section.steps ?? []).length || (section.examples ?? []).length) lines.push("");
     }
     if ((content.faq ?? []).length) {
       lines.push(siteConfig.language?.toLowerCase().startsWith("zh") ? "## 常见问题" : "## FAQ", "");

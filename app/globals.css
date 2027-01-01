@@ -398,3 +398,57 @@ main h1 {
   letter-spacing: -0.015em;
 }
 
+/* ── Aesthetic bio examples: per-platform styled results ────────────────── */
+.ab-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.ab-example {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.ab-example-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ab-example-head strong {
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
+  font-size: 16px;
+}
+.ab-example-style {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.ab-example-count {
+  margin-inline-start: auto;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+.ab-example-bio {
+  margin: 0;
+  background: var(--surface);
+  border-radius: var(--radius-control);
+  padding: 12px 14px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.ab-example-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+

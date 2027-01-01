@@ -97,6 +97,26 @@ function HomeSection({ section, next, t }: { section: PageSection; next?: PageSe
           {section.table ? <LimitsTable table={section.table} t={t} /> : null}
         </Section>
       );
+    case "aesthetic-bio-examples":
+      return (
+        <Section id={section.id} title={section.title} lead={section.body}>
+          <div className="ab-examples">
+            {(section.examples ?? []).map((example) => (
+              <figure key={example.platform} className="ab-example">
+                <figcaption className="ab-example-head">
+                  <strong>{example.platform}</strong>
+                  <span className="ab-example-style">{example.style}</span>
+                  <span className="ab-example-count">{example.count} characters</span>
+                </figcaption>
+                <pre className="ab-example-bio">{example.bio}</pre>
+                <p className="ab-example-note">{renderCopy(example.note)}</p>
+              </figure>
+            ))}
+          </div>
+          {section.table ? <LimitsTable table={section.table} t={t} /> : null}
+          {steps.length > 0 ? <Points items={steps} /> : null}
+        </Section>
+      );
     case "save-and-check":
       return (
         <Section id={section.id} title={section.title} lead={section.body}>

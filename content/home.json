@@ -153,6 +153,96 @@
       }
     },
     {
+      "id": "aesthetic-bio-examples",
+      "title": "Aesthetic bio examples for real profiles",
+      "body": "Trade-offs are easier to judge on finished text than on rules. The five examples below all grow out of one plain draft — \"writes about cities, cycles everywhere, replies slowly\" — and Aesthetic Bio Maker styles any draft you type the same way, applying one recipe at a time. Each example keeps its decoration inside what that platform's bio field actually does with pasted text, so nothing here is only true inside the editor. Read the styled line first, then the note under it: what survives a paste, what the line sounds like spoken aloud, how many characters the styling spends, and what assistive technology does with each flourish. The table underneath sums the profile fields up side by side. Then paste your own draft into the editor above, try the recipes against it, and keep the one whose compromises you can live with.",
+      "table": {
+        "caption": "What each bio field does with a styled paste",
+        "columns": ["Platform", "Bio field limit", "Line breaks kept on paste", "Decoration tolerance", "Recipe shown above"],
+        "rows": [
+          { "cells": ["Instagram", "150 characters", "Yes, several lines", "Light: one emoji per line, middle dots", "Light symbols, two lines"] },
+          { "cells": ["TikTok", "80 characters", "No, one single line", "Dots and plain words only", "Dots, one line"] },
+          { "cells": ["Discord (About Me)", "190 characters", "Yes", "Tolerant, but profile cards clip long text", "Light, one line"] },
+          { "cells": ["X", "160 characters", "No", "Separator choice only", "Dots versus plain, one line"] }
+        ]
+      },
+      "examples": [
+        {
+          "platform": "Instagram",
+          "style": "Light symbols, two lines",
+          "bio": "📚 tea first · sketchbooks always · probably reading right now\n🌿 plant mom · slow mornings · film photos later",
+          "count": 109,
+          "note": "Instagram's bio field keeps line breaks on paste, so the two-line shape arrives intact. The dots cost one character each; the two emoji weigh more on some counters, which is why the draft sits at 109 characters with headroom under the field's 150-character limit. Read aloud, each line is still a sentence, and a screen reader announces the emoji as words — books, then a seedling — before the text continues. VoiceOver on an iPhone and TalkBack on an Android phone both pause at the dots, so the rhythm a listener hears matches the rhythm on screen. Aesthetic Bio Maker keeps this recipe conservative on purpose: every character it adds is one that renders on every phone, so nothing turns into an empty box after you save."
+        },
+        {
+          "platform": "TikTok",
+          "style": "Dots, one line",
+          "bio": "espresso at 7 · gym at 8 · everything else improvised",
+          "count": 53,
+          "note": "TikTok's bio is a single line with a tight limit, so this recipe drops line breaks and leans on dots for rhythm instead. Nothing here is a look-alike symbol, so the whole line reads as plain prose — and stays readable where TikTok clips long bios down to a short preview. At 53 characters there is room for one more interest, or a single emoji, without putting the paste at risk. The commas of the original draft would work too; the dots just give the eye three landing points in a line it will skim."
+        },
+        {
+          "platform": "Discord",
+          "style": "Light, one line",
+          "bio": "💻 debugging by day · one-shot dms by night",
+          "count": 42,
+          "note": "Discord's About Me tolerates decoration better than most bio fields, but profile cards clip long text in small windows, so short still wins. The laptop emoji is announced as a word, and the dot keeps the two halves scannable at a glance. At 42 characters the whole line shows even inside a hover card, where longer bios get cut off mid-sentence. The same text also sits under your nickname on member lists in shared servers, where the first dozen characters do most of the work. A style that only earns its keep on a full profile page is the wrong size for a card this small."
+        },
+        {
+          "platform": "X",
+          "style": "Dots versus plain, one line",
+          "bio": "writes about cities · cycles everywhere · replies slowly",
+          "count": 56,
+          "note": "X bios are one line inside a 160-character limit, so the only real decision is separator style. The dotted version measures 56 characters against 54 for the comma draft — two characters is the entire cost of the look. Read aloud, the two versions are identical, because a screen reader treats a middle dot as punctuation rather than a word. Paste the plain draft for a zero-trade bio, or the dotted one for the scannable shape — Aesthetic Bio Maker keeps both versions one copy apart."
+        },
+        {
+          "platform": "Instagram",
+          "style": "Plain, two sentences",
+          "bio": "writes about cities. cycles everywhere. replies slowly.",
+          "count": 55,
+          "note": "The zero-decoration option: the same three facts, ordinary periods, nothing to render wrong anywhere. It measures 55 characters — one more than the comma draft, because periods attach to the words — and it is the version to pick when you want the bio to sit quietly under the photo grid instead of competing with it. Screen readers handle plain punctuation cleanly at any verbosity setting, every font on every device owns these glyphs, and a caption written elsewhere can echo the same phrasing. Plain is also the cheapest style to maintain: nothing to re-check after an app update."
+        }
+      ],
+      "steps": [
+        {
+          "title": "What survives a paste",
+          "body": "A paste keeps every character you copied; the risk is what the receiving field does with them. Line breaks survive in Instagram's bio field and vanish in TikTok's single-line box, which is why the TikTok example never uses one. The middle dot is ordinary punctuation, so no field here strips, escapes or rewrites it — the same is not true of the look-alike letters covered in the style section above. Aesthetic Bio Maker builds its recipes only from characters that pass that test, so a styled draft behaves in your profile the way it behaved in the editor. To watch the round trip yourself, copy an example into a notes app first: what arrives there is what the profile field will receive."
+        },
+        {
+          "title": "What the lines sound like read aloud",
+          "body": "Read the examples out loud: each line is a sentence with pauses, not a string of symbols. That matters for voice assistants and for any visitor who listens to a profile instead of looking at it. Emoji are announced as words — books, seedling, laptop — before the sentence continues, which is why the examples never put more than one at the start of a line. That is the bar the recipes in Aesthetic Bio Maker are held to: if the styled text cannot be read as speech, the recipe is too heavy for a bio. Even a visitor who never switches sound on benefits: narration-friendly punctuation is also punctuation that survives a fast read by eye. VoiceOver on iOS, TalkBack on Android and Narrator on Windows all announce these dots as short pauses; at the most verbose punctuation setting each dot is named, which is slower but never confusing, and a braille display shows it as a literal character."
+        },
+        {
+          "title": "How the character counts were measured",
+          "body": "Each example shows the count the editor reports: one for every letter, digit, symbol, space and line break. A profile's own counter may disagree — Instagram and TikTok both weigh some emoji as more than one character — so treat these numbers as planning figures, not guarantees. It is why every example stops well short of its field's limit: Instagram's bio allows 150 characters, TikTok's 80, X's 160 and Discord's About Me 190, and none of the styled drafts comes close enough for a stricter count to matter. If your profile's own counter disagrees with the editor by more than two or three characters, trust the smaller number: the stricter counter is the one that can reject the paste."
+        },
+        {
+          "title": "Matching a recipe to your own draft",
+          "body": "Use the examples as starting points, not templates to copy word for word. If your bio is a list of interests, the dotted one-line recipes transfer directly; if it is two short sentences about what you do, the Instagram shape — one interest per line, one decoration at most — is the closer fit. Swap the emoji for one from your own life and keep the punctuation, and the recipe still holds. Paste your draft into the editor and the styled result appears beside the plain one, so the comparison these examples make happens on your own text. A recipe is a shape, not a personality: the personality comes from the facts you choose, so keep the strongest concrete detail you have and let the styling stay quiet around it."
+        },
+        {
+          "title": "Where a plain draft comes from",
+          "body": "A recipe can only style facts, so the draft has to hold some. Good raw material is concrete: the instrument you play, the language you translate in, the sourdough starter you over-feed, the bouldering grade you are stuck on, the pottery wheel in your garage, the chess opening that keeps beating you. Occupations work too — nurse, welder, translator, illustrator, florist — and so do numbers, because a number is instantly believable: three cats, two marathons, one shared studio. Vague adjectives like creative, passionate and quirky carry no picture; swap them for the nouns hiding behind them before you paste anything anywhere."
+        },
+        {
+          "title": "Six seconds of skimming",
+          "body": "Most profile visitors skim a bio in the time it takes a feed to scroll past, so these examples are built to survive a six-second glance. The first three words do the heaviest lifting — tea, espresso, debugging — because they land before the eye moves on. Dots break a line into chunks the eye can hop between without demanding full sentences, and the two-line Instagram shape lets a visitor stop after the first line and still leave with something. Nothing in any example depends on reading to the end: no punchline at the bottom, no payoff that a truncated preview would cut off."
+        },
+        {
+          "title": "Common mistakes these examples avoid",
+          "body": "The mistakes are worth naming because they are everywhere. Walls of emoji read as noise and spend the character budget on nothing; every-word Capitalisation looks shouty and gives a screen reader nothing extra; chains of exclamation and question marks inflate the count while saying less; hashtag stuffing belongs in captions, not in a bio field; song lyrics and film quotes invite takedowns nobody wants; inside jokes exclude the strangers a bio is supposed to welcome. Mixed alphabets — a look-alike letter here, a decorative one there — break search and copy-paste in the ways covered in the style section above. Each example on this page keeps one decoration per line at most, which is the whole discipline in a single rule."
+        },
+        {
+          "title": "Separators beyond the dot",
+          "body": "The middle dot is the default because it is short, symmetrical and unambiguous, but it is not the only separator that survives a paste. Periods give a bio a staccato, headline feel; en dashes read as a pause with more breath; tildes feel casual and suit a hobby list; slashes compress a list into one word-shape; even the humble comma, as the X example shows, carries a style of its own. Skip semicolons in a short bio — they promise clauses that never follow — and skip underscores or asterisks, which a profile field may treat as formatting rather than punctuation. Whatever you pick, pick one: separators lose their rhythm when two kinds share a line."
+        },
+        {
+          "title": "Aging and maintenance",
+          "body": "Styling has a shelf life too. Apps redesign their profile pages; fonts get replaced; a glyph that rendered last year can vanish in a system update. The recipes here age well because they contain nothing exotic to break, but your own draft still deserves an occasional re-check: paste it into the editor after a major platform update, confirm the count, and glance at the result on a phone you did not style it on. Two minutes of maintenance protects an introduction that works on your behalf every single day."
+        }
+      ]
+    },
+    {
       "id": "count-and-layout",
       "title": "Character count and layout",
       "body": "The character count updates as you type, and the layout rules below are the reason a bio that fits in the editor can still fail in your profile.",
