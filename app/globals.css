@@ -69,7 +69,6 @@
   top: 0;
   z-index: 30;
   background: var(--background);
-  border-bottom: 1px solid var(--line);
 }
 .ss-brand-name {
   font-family: "Fredoka", "Trebuchet MS", sans-serif;
@@ -92,8 +91,14 @@
 }
 .ss-footer {
   background: var(--surface-alt);
-  border-top: 1px solid var(--line);
 }
+
+/* No hairlines around the FAQ: separate the rows with space, not lines
+   (lines are only for real tables and form fields). Overrides the kit's
+   .ss-faq rule (this sheet loads after frame.css) and its :where(...) item
+   rules, which have zero specificity. */
+.ss-faq { border-block-start: 0; gap: var(--space-xs-s, 0.25rem); }
+.ss-faq-item { border-block-end: 0; }
 .ss-footer h2 {
   font-family: "Fredoka", "Trebuchet MS", sans-serif;
   font-weight: 600;
@@ -329,13 +334,16 @@ textarea.ab-input {
   font-size: 14px;
   color: var(--text-muted);
 }
+/* Troubleshooting accordions: no hairlines — each row is a filled surface,
+   separated by the space between rows. Overrides the kit's :where(main
+   details:not([class])) rules, which have zero specificity. */
 .ab-trouble details {
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--surface);
 }
 .ab-trouble details + details {
-  margin-block-start: 10px;
+  margin-block-start: 12px;
 }
 .ab-trouble summary {
   display: flex;
