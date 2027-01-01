@@ -1,33 +1,78 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// The words the site's own code writes for a visitor — every label, state,
+// error and aria-label outside the approved copy in content/*.json. A page
+// passes uiStringsFor(language) to its client tools as props; a client
+// component never imports lib/site-config to reach for words.
+// primary: Record<string, string> — the primary language's own words.
 
-/** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Shared chrome
+  skipToContent: "Skip to content",
+  menu: "Menu",
+
+  // Bio editor (the home tool)
+  toolLabel: "Bio editor",
+  draftLabel: "Your bio draft",
+  draftPlaceholder: "Paste your draft, e.g. tea first, sketchbooks always, probably reading right now",
+  styleLabel: "Style",
+  styleLightSymbols: "Light symbols",
+  styleDotsOnly: "Dots only",
+  stylePlain: "Plain",
+  platformLabel: "Platform",
+  platformInstagram: "Instagram",
+  platformTikTok: "TikTok",
+  platformDiscord: "Discord",
+  platformX: "X",
+  moreOptions: "More options",
+  pasteBackLabel: "Check what you paste back",
+  pasteBackPlaceholder: "Paste the styled bio back here, exactly as you saved or sent it",
+  pasteBackHint: "After you paste the styled text into a profile, bring it back here — the tool tells you whether a save or a send changed it.",
+  styledLabel: "Styled bio",
+  styledEmpty: "Paste your draft — the styled version appears here as you type.",
+  profileName: "Your name",
+  previewCaption: "As it sits in a profile",
+  countOfLimit: "{count} of {limit} characters",
+  countOnly: "{count} characters",
+  countNote: "Counted the way profile editors count: one emoji or one dot is one character.",
+  copy: "Copy",
+  copied: "Copied",
+  download: "Download .txt",
+  share: "Share",
+  shareTitle: "My styled bio",
+  copyHint: "Type or paste a draft to get a styled bio.",
+  sample: "Try the sample draft",
+  restore: "Restore my draft",
+  pasteMatches: "The pasted text matches the styled bio exactly. It will sit in the profile field the way it reads here.",
+  pasteDiffers: "The pasted text differs from the styled bio: {detail}",
+  pasteDiffersMissingTail: "the last {count} characters are missing (…{tail})",
+  pasteDiffersMissingBreaks: "{count} line breaks were lost in the paste",
+  pasteDiffersChanged: "characters {from}–{to} changed (styled “{styled}”, pasted “{pasted}”)",
+
+  // Contact form
+  contactFormLabel: "Message form",
+  contactEmail: "Your reply address",
+  contactMessage: "Your message",
+  contactSend: "Send the message",
+  contactSending: "Sending…",
+  contactSent: "Message sent. A reply usually comes within a few days.",
+  contactFixEmail: "Add an address we can reply to.",
+  contactFixMessage: "Write a few words about what went wrong or what you need.",
+  contactRateLimited: "Too many messages from your network just now — try again a little later.",
+  contactFailed: "The message did not send. Check your connection and try again.",
+  contactTooLong: "That message is too long to send in one go — split it into two.",
+  contactFormHeading: "Send a message",
+
+  // Home limits table
+  statusWorking: "Working",
+  statusUnconfirmed: "Unconfirmed",
+  tableChecked: "Table checked {date}.",
+
+  // Page furniture
+  faqHeading: "Frequently asked questions",
+  backToTool: "Back to the editor",
 } satisfies Record<string, string>;
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+export type UiStrings = typeof primary;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
 const translations: Record<string, Partial<UiStrings>> = {
 };
 

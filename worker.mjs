@@ -196,12 +196,159 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+
+// ---- First-party API (backend contract) ----------------------------------
+// Three endpoint groups live on this Worker beside the static assets:
+//   POST /api/_site/contact   the contact form (row in shipsite_contact_messages)
+//   POST /api/_site/events    the measurement kit's first-party record (shipsite_events)
+//   /api/auth/*               the Google sign-in bridge (lib/shipsite-auth.mjs)
+// A visitor who opens an API address in a browser is redirected to the page it
+// belongs to, never shown raw JSON or an error. The contact rate limit is fixed
+// per visitor: QA's x-shipsite-qa-visit header when present, else the address.
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EVENT_NAME_PATTERN = /^[a-z][a-z0-9_]{1,39}$/;
+// Checkout and purchase are recorded from the signed payment flow only, never
+// from the browser: the measurement kit may not mint its own purchase proof.
+const SERVER_ONLY_EVENTS = new Set([
+  "checkout_started", "checkout_completed", "purchase", "refund", "paid_task",
+  "checkout_error", "checkout_expired", "payment_failed",
+]);
+const CONTACT_LIMIT_PER_HOUR = 5;
+const EVENT_LIMIT_PER_HOUR = 240;
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function randomHex() {
+  return [...crypto.getRandomValues(new Uint8Array(8))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function apiResponse(body, status) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+async function visitorKey(request) {
+  // The same visitor is one bucket whether QA names the visit or a real
+  // address arrives through Cloudflare's edge.
+  const visit = request.headers.get("x-shipsite-qa-visit");
+  const address = visit
+    || request.headers.get("cf-connecting-ip")
+    || (request.headers.get("x-forwarded-for") || "").split(",")[0].trim()
+    || "local";
+  return sha256Hex(address);
+}
+
+async function readJson(request) {
+  try { return await request.json(); } catch { return undefined; }
+}
+
+async function handleContact(request, env) {
+  const url = new URL(request.url);
+  if (request.method !== "POST") return Response.redirect(new URL("/contact/", url).href, 303);
+  const origin = request.headers.get("origin");
+  if (origin) {
+    try { if (new URL(origin).host !== url.host) return apiResponse({ error: "invalid_input", detail: "origin" }, 400); }
+    catch { return apiResponse({ error: "invalid_input", detail: "origin" }, 400); }
+  }
+  const body = await readJson(request);
+  const email = typeof body?.email === "string" ? body.email.trim() : "";
+  const message = typeof body?.message === "string" ? body.message.trim() : "";
+  if (!email || email.length > 254 || !EMAIL_PATTERN.test(email)) {
+    return apiResponse({ error: "invalid_input", detail: "email" }, 400);
+  }
+  if (message.length < 10 || message.length > 5000) {
+    return apiResponse({ error: "invalid_input", detail: "message" }, 400);
+  }
+  if (!env.DB) return apiResponse({ error: "send_failed" }, 500);
+  try {
+    const key = await visitorKey(request);
+    const cutoff = new Date(Date.now() - 3600_000).toISOString();
+    const recent = await env.DB
+      .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip_hash = ? AND created_at >= ?")
+      .bind(key, cutoff)
+      .first();
+    if ((recent?.n ?? 0) >= CONTACT_LIMIT_PER_HOUR) return apiResponse({ error: "rate_limited" }, 429);
+    await env.DB
+      .prepare("INSERT INTO shipsite_contact_messages (email, message, created_at, ip_hash, user_agent) VALUES (?, ?, ?, ?, ?)")
+      .bind(email, message, new Date().toISOString(), key, (request.headers.get("user-agent") || "").slice(0, 300) || null)
+      .run();
+    return apiResponse({ ok: true }, 200);
+  } catch {
+    return apiResponse({ error: "send_failed" }, 500);
+  }
+}
+
+// Flood control for the event record stays in memory on purpose: the
+// events table's shape is fixed by the platform's data view and carries no
+// rate column. A bucket resets when an isolate is recycled, which only ever
+// lets a few extra anonymous counts through.
+const eventHits = new Map();
+function eventRateLimited(key) {
+  const now = Date.now();
+  const hits = (eventHits.get(key) || []).filter((at) => now - at < 3600_000);
+  if (hits.length >= EVENT_LIMIT_PER_HOUR) { eventHits.set(key, hits); return true; }
+  hits.push(now);
+  eventHits.set(key, hits);
+  if (eventHits.size > 4096) {
+    for (const [stale, times] of eventHits) if (!times.length || now - times[times.length - 1] >= 3600_000) eventHits.delete(stale);
+  }
+  return false;
+}
+
+async function handleEvents(request, env) {
+  const url = new URL(request.url);
+  if (request.method !== "POST") return Response.redirect(new URL("/", url).href, 303);
+  if (eventRateLimited(await visitorKey(request))) return apiResponse({ error: "rate_limited" }, 429);
+  const body = await readJson(request);
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (!EVENT_NAME_PATTERN.test(name)) return apiResponse({ error: "invalid_input", detail: "name" }, 400);
+  if (SERVER_ONLY_EVENTS.has(name)) return apiResponse({ error: "forbidden_event", detail: name }, 400);
+  const path = typeof body?.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 256) : "/";
+  const sid = typeof body?.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : "";
+  let props = "";
+  if (body?.props && typeof body.props === "object" && !Array.isArray(body.props)) {
+    try { props = JSON.stringify(body.props); } catch { props = ""; }
+    if (props.length > 2048) props = "";
+  }
+  if (env.DB) {
+    try {
+      await env.DB
+        .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+        .bind(`evt_${randomHex()}`, name, path, props, new Date().toISOString(), sid)
+        .run();
+    } catch { /* A dropped count must never break the visitor's page. */ }
+  }
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+}
+
+async function handleApi(request, env) {
+  const pathname = new URL(request.url).pathname;
+  if (pathname === "/api/_site/contact" || pathname === "/api/_site/contact/") return handleContact(request, env);
+  if (pathname === "/api/_site/events" || pathname === "/api/_site/events/") return handleEvents(request, env);
+  return null;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const auth = await handleShipsiteAuth(request, env);
+    if (auth) return auth;
+    const api = await handleApi(request, env);
+    if (api) return api;
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
