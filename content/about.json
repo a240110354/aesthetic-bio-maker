@@ -1,0 +1,80 @@
+{
+  "title": "About Aesthetic Bio Maker",
+  "description": "Who runs Aesthetic Bio Maker, how the tool styles a bio in your browser, what it does not do, and how to reach the person behind it.",
+  "h1": "About Aesthetic Bio Maker",
+  "heroText": "Aesthetic Bio Maker is a free browser tool for styling the bio on your Instagram, TikTok, Discord or X profile: pick a look, check the character count, and copy and paste the result straight into your profile editor.",
+  "ctas": [
+    {
+      "label": "Style a bio now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-tool-does",
+      "title": "How a result is made",
+      "body": "The tool runs entirely in your browser. The bio you type never leaves your device; there is no account, no server and no storage involved.",
+      "items": [
+        {
+          "title": "What it reads",
+          "body": "Only the text you type: a display name and the bio lines themselves. Nothing is uploaded, so the tool works the same on a phone and a laptop."
+        },
+        {
+          "title": "What it returns",
+          "body": "A styled bio in Unicode lettering, ready for copy and paste as plain text, with a character count against each platform's limit so long lines are caught before you post."
+        },
+        {
+          "title": "How it counts",
+          "body": "It counts symbols the way modern browsers count them, one per visible character. Some platforms count certain decorated letters as two; the preview is a guide, and the profile editor has the final word."
+        },
+        {
+          "title": "Taking the result away",
+          "body": "Every result can be copied to your clipboard or kept as a text download, so you can save a draft before the platform trims your line breaks."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "These are choices, not limits we are still working on.",
+      "items": [
+        {
+          "title": "No writing for you",
+          "body": "The tool styles your own words. It does not draft, rewrite or generate bio text."
+        },
+        {
+          "title": "No sign-in",
+          "body": "There is no account and no saved history. Close the tab and your drafts are gone, so save one you like."
+        },
+        {
+          "title": "No posting",
+          "body": "The tool never touches your profile. You paste the result into Instagram, TikTok, Discord or X yourself."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "Aesthetic Bio Maker is an independent site run by its owner, with no affiliation to Instagram, TikTok, Discord, X, or any other platform named here. If a result looks wrong or a platform changed its rules, write through the form on [the contact page](/contact/); how your text and messages are handled is set out in [the privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Aesthetic Bio Maker",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": "https://site.example/about/"
+      }
+    ]
+  }
+}

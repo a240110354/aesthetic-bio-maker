@@ -1,0 +1,57 @@
+{
+  "title": "Contact Aesthetic Bio Maker",
+  "description": "Write to the owner of Aesthetic Bio Maker about a result that looks wrong, a missing style, or a privacy request, and what to include so it can be fixed.",
+  "h1": "Contact Aesthetic Bio Maker",
+  "heroText": "The message form below reaches the owner directly. A reply usually comes within a few days; include enough detail that the message can be acted on without follow-up questions.",
+  "ctas": [
+    {
+      "label": "Style a bio now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Three kinds of message are useful, and each has its own details worth including.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Paste the exact input you typed and the result you expected. Say which platform you checked it against, because each one handles decorated letters and line breaks differently."
+        },
+        {
+          "title": "A style or symbol that is missing",
+          "body": "Name the lettering or the symbol separator you were looking for. A screenshot of the look you want helps."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want deleted and where you saw it. The site stores no bios; see [the privacy policy](/privacy/) for what a message to this form does leave behind."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What the site cannot help with",
+      "body": "This site has no connection to your accounts anywhere else. Locked profiles, bans, hacked accounts, verification and appeals on Instagram, TikTok, Discord or X are handled by those platforms alone; the tool only styles text you paste into your own profile editor."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Aesthetic Bio Maker",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact",
+        "item": "https://site.example/contact/"
+      }
+    ]
+  }
+}

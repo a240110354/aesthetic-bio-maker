@@ -1,0 +1,58 @@
+{
+  "title": "Aesthetic Bio Maker Terms",
+  "description": "The terms of use for Aesthetic Bio Maker: the tool is free, provided as is, and has no affiliation with the platforms whose bios it styles.",
+  "h1": "Aesthetic Bio Maker Terms",
+  "heroText": "These terms cover your use of the tool. In short: it is free, it runs in your browser, and it is provided as is, without any warranty.",
+  "ctas": [
+    {
+      "label": "Style a bio now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-the-tool",
+      "title": "Using the tool",
+      "body": "The tool is free for personal use. Style your bio, copy and paste it, keep a text download; no account or payment is involved.",
+      "items": [
+        {
+          "title": "Acceptable use",
+          "body": "Do not use the tool to impersonate another person, to mislead anyone about who you are, or to build text that breaks a platform's own rules. You are responsible for what you paste and where."
+        },
+        {
+          "title": "Platform rules are yours to check",
+          "body": "Instagram, TikTok, Discord and X each decide what text their profiles accept. A decorated letter or symbol separator that works today can be filtered tomorrow; check the result in your own profile editor."
+        }
+      ]
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The tool is provided as is. Character counts are guides, not guarantees, and how a platform renders line breaks is outside this site's control. To the fullest extent the law allows, the owner is not liable for losses from using the tool or from anything you paste with it."
+    },
+    {
+      "id": "ownership-and-affiliation",
+      "title": "Ownership and affiliation",
+      "body": "The site is an independent project run by its owner, with no affiliation to Instagram, TikTok, Discord, X, or any other platform named here. Those names are used only to describe which profile the styled text fits. Questions about these terms go through [the contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Aesthetic Bio Maker",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Terms",
+        "item": "https://site.example/terms/"
+      }
+    ]
+  }
+}

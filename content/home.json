@@ -1,0 +1,238 @@
+{
+  "title": "Aesthetic Bio Maker — Style a Bio You Can Copy",
+  "description": "Style your profile bio, compare a readable version, and copy or download the text. Preview edits locally, then save and check it in your profile.",
+  "h1": "Aesthetic Bio Maker",
+  "heroText": "Turn a plain profile bio draft into styled text you can actually keep. Aesthetic Bio Maker adds Unicode symbols, line breaks, and a character count, with a live preview as you edit. It runs entirely in your browser: no account, no sign-up, and nothing you type leaves your device. Copy the result, paste it into your profile, save, and reopen to confirm it still reads the way you wrote it.",
+  "ctas": [
+    {
+      "label": "Style my bio now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "editor",
+      "title": "The editor",
+      "body": "This is the whole tool, free to use as much as you like. Paste a draft or start from a template, and every change updates the live preview and the character count at once."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "Here is a full pass on one draft, from plain text to a saved bio. Try it yourself in the editor above with your own draft; each step below links back to what the tool does.",
+      "steps": [
+        {
+          "title": "1. Start with a plain draft",
+          "body": "Input: \"tea first, sketchbooks always, probably reading right now\". Three short claims, no decoration, 52 characters. This is the version worth keeping: if the styled draft ever breaks on your device, you fall back to this plain text, which the editor keeps beside the styled one the whole time. The same three steps work on a longer draft too: a Discord About Me, a TikTok intro, or a creator bio with a contact line all take the same shape, and only the character count changes."
+        },
+        {
+          "title": "2. Add structure before decoration",
+          "body": "Split the draft into lines that each carry one idea: who you are, what you make, what you are doing now. Line breaks do more for a profile bio than any font does, because most profile fields collapse everything you write into a small block; separate lines are the only layout a bio reliably keeps."
+        },
+        {
+          "title": "3. Style with restraint",
+          "body": "The styled output for this draft: \"📚 tea first · sketchbooks always · probably reading right now\". One symbol per line at the start, a middle dot as the separator, no font change. The character count reads 61, still far under the 150-character planning count this tool uses for Instagram, which bioxo.art also shows for the same field (read 2027-01-01)."
+        },
+        {
+          "title": "4. Verify the copy",
+          "body": "Copy the styled text, paste it into your profile editor, save, and reopen your profile. The output above survives that round trip because plain Unicode characters and line breaks are the only things it adds. A bio built from heavier decoration often does not, which is why step 4 exists at all. If your own styled draft fails this check, the troubleshooting section below covers the usual causes. That check is the point of Aesthetic Bio Maker: a styled profile bio is only finished when it has been pasted, saved, and read back once in the app it will live in. Worked inputs like this one, with the character count checked at each step, are what the sections below go into in detail."
+        }
+      ]
+    },
+    {
+      "id": "style-tradeoffs",
+      "title": "Style versus readability",
+      "body": "Every decoration you add is a trade. Aesthetic Bio Maker styles your draft, but it also shows you the plain version beside it so you can judge what each change costs before you paste it.",
+      "steps": [
+        {
+          "title": "Fancy fonts are not fonts",
+          "body": "Most \"aesthetic fonts\" are ordinary letters replaced by look-alike Unicode symbols. They look decorative, but a screen reader may skip them, read them letter by letter, or ignore them entirely, so a visitor using assistive technology can lose your whole profile bio. Keep the fancy style out of the line that says who you are, and keep the plain draft nearby in case you change your mind."
+        },
+        {
+          "title": "Symbols carry meaning only where readers agree on it",
+          "body": "A star, a heart, or a middle dot reads as decoration or separation on every device. Rarer symbols render as an empty box on older phones and in some apps, and there is no preview that can prove how one specific device draws a character. Test the exact symbol on the device you post from before you commit a line to it. When a symbol fails that test, replacing it with a plainer one costs almost nothing visually and removes the risk completely, which is why a plain-leaning style is the default an aesthetic bio maker built around saves should recommend."
+        },
+        {
+          "title": "Density: less survives more",
+          "body": "A bio with one decoration per line still reads as sentences. A bio where every other character is a symbol reads as noise, counts against the limit faster, and gives you more characters that can fail on save. If you cannot read your own styled draft out loud without pausing, a stranger cannot skim it either. Aesthetic Bio Maker defaults to light decoration because the goal is text that still reads as your bio a week after you saved it, not a screenshot that only looks right in the editor."
+        },
+        {
+          "title": "Keep the plain version",
+          "body": "The editor always keeps your original draft untouched beside the styled result. That is the fallback: if a platform strips your style after save, you restore the plain version in one paste instead of rewriting the bio from memory."
+        }
+      ]
+    },
+    {
+      "id": "count-and-layout",
+      "title": "Character count and layout",
+      "body": "The character count updates as you type, and the layout rules below are the reason a bio that fits in the editor can still fail in your profile.",
+      "steps": [
+        {
+          "title": "Counts differ because they measure different things",
+          "body": "The editor counts characters, but your profile may count them differently: some apps treat one symbol as one character, others as several, and emoji can count as more than one. Leave headroom. If the field allows 150 characters, aim to finish styling around 140 so a stricter count on the platform cannot reject the paste. The count in Aesthetic Bio Maker is a planning number, not a verdict: it tells you how much room a draft has before styling, so the styled version still fits whichever counter your profile app applies."
+        },
+        {
+          "title": "Line breaks are the layout that survives",
+          "body": "Most profile fields keep line breaks but ignore everything else: no indentation, no columns, no alignment. Write the bio as short lines, one idea per line, and treat anything fancier than a line break as decoration that may vanish. Some platforms re-wrap long lines on small screens, so a line that fits your desktop preview can fold on a phone; keep lines short enough to survive that."
+        },
+        {
+          "title": "Preview honestly",
+          "body": "The live preview here is a browser simulation of a profile, not your account and not your device. It catches length and spacing mistakes before you paste, which is most of them, but it cannot show how your exact phone renders a rare symbol. The paste-and-reopen check in the next section is the only verification that counts."
+        }
+      ],
+      "table": {
+        "caption": "Bio fields this tool plans a character count for",
+        "columns": [
+          "Platform",
+          "Bio field the count plans for",
+          "Status"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Instagram",
+              "150 characters, the planning count bioxo.art also uses for this field (read 2027-01-01)",
+              ""
+            ],
+            "status": "working",
+            "recordKey": "instagram-bio-150",
+            "evidenceRefs": [
+              "ev_018"
+            ],
+            "observedAt": "2027-01-01",
+            "sourceUrl": "https://bioxo.art/"
+          },
+          {
+            "cells": [
+              "TikTok",
+              "Bio limit counted conservatively; confirm in your profile editor before pasting",
+              ""
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tiktok-bio-limit",
+            "observedAt": "2027-01-01",
+            "sourceUrl": "https://bioxo.art/"
+          },
+          {
+            "cells": [
+              "Discord",
+              "About Me field; limits vary by server settings, so verify after pasting",
+              ""
+            ],
+            "status": "unconfirmed",
+            "recordKey": "discord-aboutme-limit",
+            "observedAt": "2027-01-01",
+            "sourceUrl": "https://bioxo.art/"
+          },
+          {
+            "cells": [
+              "X",
+              "Bio limit; check the live counter in your profile settings",
+              ""
+            ],
+            "status": "unconfirmed",
+            "recordKey": "x-bio-limit",
+            "observedAt": "2027-01-01",
+            "sourceUrl": "https://bioxo.art/"
+          }
+        ],
+        "lastCheckedAt": "2027-01-01"
+      }
+    },
+    {
+      "id": "save-and-check",
+      "title": "Save and check",
+      "body": "A styled profile bio is only done when it has survived a save. Copy, download, or share the finished text, then verify it in the place it will actually live.",
+      "steps": [
+        {
+          "title": "1. Copy the finished text",
+          "body": "The copy button writes the exact styled text, including symbols and line breaks, to your clipboard using the standard browser clipboard method, which works in every major browser on secure pages. Paste it straight into your profile editor; do not retype it, because retyping is where symbols get dropped."
+        },
+        {
+          "title": "2. Download or share",
+          "body": "Download saves the bio as a plain text file on your device, so you keep a copy even after you close the tab. Share opens your device's own share sheet with the styled text where the browser supports it; on desktop browsers without that support, copy and download cover the same job. A file on your device also means a lost phone or a fresh install does not take the bio with it, and reusing a saved aesthetic bio in a second profile takes seconds instead of a rebuild."
+        },
+        {
+          "title": "3. Paste into your profile",
+          "body": "Open your profile editor on the app you post from, paste the styled text into the bio field, and check the field's own counter against the character count you left the editor with. If the platform counts more characters than the editor did, trim a symbol or a line until both counters agree with room to spare."
+        },
+        {
+          "title": "4. Save and reopen",
+          "body": "Save, close the profile, and open it again as a visitor would see it. Read it out loud once. If every line reads the way you wrote it, the bio is done. If a line changed, the troubleshooting section below names the likely cause and the fix."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When a saved bio comes back wrong",
+      "body": "These are the failures people actually hit after saving a styled bio, with what to do about each. Work through them in order; the first three cover almost every case.",
+      "steps": [
+        {
+          "title": "Line breaks disappeared",
+          "body": "Some apps keep line breaks in the editor but collapse them in the displayed bio, or drop blank lines between lines. Paste the bio again, use single line breaks rather than empty lines, and keep each line short enough that the app does not need to wrap it. If the platform still shows one block, the layout was never going to survive, and one idea per line written as short clauses reads almost as well."
+        },
+        {
+          "title": "Symbols show as empty boxes",
+          "body": "An empty box means the device or app has no drawing for that character. It is not something the text can be repaired from; the character has to be replaced. Swap the failing symbol for a commoner one, or delete it. Test on the oldest phone you expect your readers to use, because the symbol that works on your new phone can still be a box on someone else's."
+        },
+        {
+          "title": "The styled font reads badly or not at all",
+          "body": "If you paste the bio into a screen reader or ask someone using one to check, and the styled lines come back garbled or silent, that is the look-alike lettering, not a paste failure. Restyle those lines in plain letters, keep any decoration to symbols at line starts, and keep the plain draft from the editor as the version you fall back to."
+        },
+        {
+          "title": "The platform rejected the paste or cut it off",
+          "body": "The field counted more characters than the editor did, or the paste was truncated. Remove one decorated line at a time until the paste succeeds, then stop: a bio that barely fits will break again the next time the platform tightens its count. Headroom is part of the design, not a compromise."
+        },
+        {
+          "title": "Styling vanished after save",
+          "body": "If only your decorations vanished while the words stayed, the app stripped what it does not support. Check whether the surviving text is still readable; if it is, decide whether the plain version is good enough, or rebuild with the safer choices above. If the whole bio looks wrong in a way this page has not covered, tell the tool's owner about it through the contact page with the input you used and the result you expected, and it gets checked. A report that comes back reproducibly, the same input giving the same wrong output, is one an aesthetic bio maker can actually act on; include the styled text and, if you know it, the app and device it broke on."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Style your bio now",
+      "body": "The editor at the top of this page is ready. Paste your draft, style it, and take the finished text with you."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Aesthetic Bio Maker free?",
+      "answer": "Yes. The editor is free, runs in your browser, and needs no account or sign-up. There is no paid tier and no usage quota; style as many drafts as you like and copy, download, or share each result."
+    },
+    {
+      "question": "Where does my draft go when I type it?",
+      "answer": "Nowhere. Everything runs on your device in the browser: the draft, the styled result, and the download never touch a server. Details on what the site does and does not handle are in the [privacy policy](/privacy/)."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The editor, the live preview, and the character count all work on a phone browser, and copy, download, and share work there too. The one thing a phone cannot replace is testing the final bio in the actual app you post from, which is the paste-and-reopen check."
+    },
+    {
+      "question": "Why does my bio look different after I save it?",
+      "answer": "The most common causes, in order, are collapsed line breaks, symbols the app cannot draw, and stricter character counting on the platform. The troubleshooting section above covers each with a fix, and keeping the plain draft from the editor gives you a one-paste fallback."
+    },
+    {
+      "question": "Can I use a fancy font for my whole bio?",
+      "answer": "You can, but look-alike lettering may be skipped or garbled by screen readers and can render as boxes on some devices. Styling one or two lines and leaving the rest in plain letters keeps the profile readable for everyone, which is what the style-tradeoffs section is about."
+    },
+    {
+      "question": "Who runs this site?",
+      "answer": "An independent site run by its owner, with no affiliation to Instagram, TikTok, Discord, X, or any other platform named here. More on what the site does and how the tool works is on the [about page](/about/), and the rules for using it are in the [terms](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Aesthetic Bio Maker",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "description": "Style a profile bio draft with Unicode symbols and line breaks, check the character count with a live preview, and copy or download text you can save in your profile.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://site.example/"
+  }
+}

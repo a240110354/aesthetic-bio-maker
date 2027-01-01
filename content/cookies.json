@@ -1,0 +1,53 @@
+{
+  "title": "Aesthetic Bio Maker Cookie Notice",
+  "description": "The cookies Aesthetic Bio Maker uses: no advertising or tracking cookies, only what the site itself needs to run and to deliver your contact messages.",
+  "h1": "Aesthetic Bio Maker Cookie Notice",
+  "heroText": "This site sets no advertising cookies and no tracking cookies. What it does set, and why, is listed here.",
+  "ctas": [
+    {
+      "label": "Style a bio now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookies-we-set",
+      "title": "Cookies the site sets",
+      "body": "Two small cookie groups keep the site itself working. Neither follows you to other sites.",
+      "items": [
+        {
+          "title": "Site operation",
+          "body": "A short-lived cookie protects the contact form from automated spam. It is deleted when you close your browser."
+        },
+        {
+          "title": "Your preferences",
+          "body": "If the tool remembers a setting you chose, it is kept in your own browser's local storage on your device, never sent to the site, and cleared when you clear your browser data."
+        }
+      ]
+    },
+    {
+      "id": "cookies-we-do-not-set",
+      "title": "Cookies the site does not set",
+      "body": "No advertising networks, no analytics trackers, no social-platform pixels. Nothing here follows you across the web. If that ever changes, [the privacy policy](/privacy/) will be updated first and this page will name every new cookie before it is set."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Aesthetic Bio Maker",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Cookies",
+        "item": "https://site.example/cookies/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Aesthetic Bio Maker",
+  "short_name": "Aesthetic Bio Maker",
+  "description": "Style your profile bio, compare a readable version, and copy or download the text. Preview edits locally, then save and check it in your profile.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fff1f6",
+  "theme_color": "#fff1f6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

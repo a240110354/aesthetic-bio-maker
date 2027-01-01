@@ -1,0 +1,64 @@
+{
+  "title": "Aesthetic Bio Maker Privacy Policy",
+  "description": "How Aesthetic Bio Maker handles your text: nothing you type is uploaded or stored, and this page covers the only data the site ever receives.",
+  "h1": "Aesthetic Bio Maker Privacy Policy",
+  "heroText": "This policy covers all the personal data the site handles, which is very little. The tool runs in your browser and the bio you type never leaves your device.",
+  "ctas": [
+    {
+      "label": "Style a bio now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "your-bio-text",
+      "title": "Your bio text",
+      "body": "Everything you type into the tool stays on your device. The styled result is produced in your browser as plain text; it is sent nowhere, and closing the tab erases it. No account exists, so there is nothing to link your text to.",
+      "items": [
+        {
+          "title": "No uploads",
+          "body": "The lettering, the symbol options and the character count are all computed locally. No server sees your draft."
+        },
+        {
+          "title": "No history",
+          "body": "Drafts and text downloads are not stored by the site in any way. What you keep is what you save to your own device."
+        }
+      ]
+    },
+    {
+      "id": "messages-to-the-owner",
+      "title": "Messages you send",
+      "body": "If you write through [the contact form](/contact/), your message and the reply address you give are seen by the owner and kept only long enough to answer it. They are not shared, sold or used for anything else. Say in the message if you want it deleted once answered.",
+      "items": [
+        {
+          "title": "Your rights",
+          "body": "You can ask what is held about you, ask for a correction, or ask for deletion, by writing through the contact form. Because the site stores almost nothing, the answer is usually that only your message exists."
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the site ever adds a feature that changes what it stores, this page will say so before the feature goes live. Questions about this policy go through [the contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Aesthetic Bio Maker",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy policy",
+        "item": "https://site.example/privacy/"
+      }
+    ]
+  }
+}
