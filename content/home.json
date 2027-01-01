@@ -19,11 +19,11 @@
     {
       "id": "worked-example",
       "title": "A worked example",
-      "body": "Here is a full pass on one draft, from plain text to a saved bio. Try it yourself in the editor above with your own draft; each step below links back to what the tool does.",
+      "body": "Here is a full pass on one draft, from plain text to a saved bio. Try it yourself in the editor above with your own draft; each step below links back to what Aesthetic Bio Maker does.",
       "steps": [
         {
           "title": "1. Start with a plain draft",
-          "body": "Input: a plain draft of three short claims about tea, sketchbooks and reading — 52 characters, no decoration. The editor keeps this plain version beside the styled one the whole time, so if the styled text ever breaks on your device, the words themselves are still there. The same pass works on a longer draft too: a Discord About Me, a TikTok intro, or a creator bio with a contact line all take the same shape, and only the planning count changes."
+          "body": "Input: a plain draft of three short claims about tea, sketchbooks and reading — 52 characters, no decoration. Aesthetic Bio Maker keeps this plain version beside the styled one the whole time, so if the styled text ever breaks on your device, the words themselves are still there. The same pass works on a longer draft too: a Discord About Me, a TikTok intro, or a creator bio with a contact line all take the same shape, and only the planning count changes."
         },
         {
           "title": "2. Add structure before decoration",
@@ -31,7 +31,7 @@
         },
         {
           "title": "3. Style with restraint",
-          "body": "The styled output for this draft: \"📚 tea first · sketchbooks always · probably reading right now\". One symbol per line at the start, a middle dot as the separator, no font change. The character count reads 61, comfortably under the field's planning count, so a stricter counter on the platform has room to disagree without breaking the paste."
+          "body": "One symbol per line at the start, a middle dot as the separator between the three claims, and no font change — that is the whole recipe, and the styled draft in the editor above shows it applied. The character count reads 61, comfortably under the field's planning count, so a stricter counter on the platform has room to disagree without breaking the paste."
         },
         {
           "title": "4. Verify the copy",
@@ -155,15 +155,53 @@
     {
       "id": "aesthetic-bio-examples",
       "title": "Aesthetic bio examples for real profiles",
-      "body": "Trade-offs are easier to judge on finished text than on rules. The five examples below all grow out of one plain draft — \"writes about cities, cycles everywhere, replies slowly\" — and Aesthetic Bio Maker styles any draft you type the same way, applying one recipe at a time. Each example keeps its decoration inside what that platform's bio field actually does with pasted text, so nothing here is only true inside the editor. Read the styled line first, then the note under it: what survives a paste, what the line sounds like spoken aloud, how many characters the styling spends, and what assistive technology does with each flourish. The table underneath sums the profile fields up side by side. Then paste your own draft into the editor above, try the recipes against it, and keep the one whose compromises you can live with.",
+      "body": "Trade-offs are easier to judge on finished text than on rules. The five examples below all grow out of one plain draft — \"writes about cities, cycles everywhere, replies slowly\" — and Aesthetic Bio Maker styles any draft you type the same way, applying one recipe at a time.",
       "table": {
         "caption": "What each bio field does with a styled paste",
-        "columns": ["Platform", "Bio field limit", "Line breaks kept on paste", "Decoration tolerance", "Recipe shown above"],
+        "columns": [
+          "Platform",
+          "Bio field limit",
+          "Line breaks kept on paste",
+          "Decoration tolerance",
+          "Recipe shown above"
+        ],
         "rows": [
-          { "cells": ["Instagram", "150 characters", "Yes, several lines", "Light: one emoji per line, middle dots", "Light symbols, two lines"] },
-          { "cells": ["TikTok", "80 characters", "No, one single line", "Dots and plain words only", "Dots, one line"] },
-          { "cells": ["Discord (About Me)", "190 characters", "Yes", "Tolerant, but profile cards clip long text", "Light, one line"] },
-          { "cells": ["X", "160 characters", "No", "Separator choice only", "Dots versus plain, one line"] }
+          {
+            "cells": [
+              "Instagram",
+              "150 characters",
+              "Yes, several lines",
+              "Light: one emoji per line, middle dots",
+              "Light symbols, two lines"
+            ]
+          },
+          {
+            "cells": [
+              "TikTok",
+              "80 characters",
+              "No, one single line",
+              "Dots and plain words only",
+              "Dots, one line"
+            ]
+          },
+          {
+            "cells": [
+              "Discord (About Me)",
+              "190 characters",
+              "Yes",
+              "Tolerant, but profile cards clip long text",
+              "Light, one line"
+            ]
+          },
+          {
+            "cells": [
+              "X",
+              "160 characters",
+              "No",
+              "Separator choice only",
+              "Dots versus plain, one line"
+            ]
+          }
         ]
       },
       "examples": [
@@ -210,15 +248,19 @@
         },
         {
           "title": "What the lines sound like read aloud",
-          "body": "Read the examples out loud: each line is a sentence with pauses, not a string of symbols. That matters for voice assistants and for any visitor who listens to a profile instead of looking at it. Emoji are announced as words — books, seedling, laptop — before the sentence continues, which is why the examples never put more than one at the start of a line. That is the bar the recipes in Aesthetic Bio Maker are held to: if the styled text cannot be read as speech, the recipe is too heavy for a bio. Even a visitor who never switches sound on benefits: narration-friendly punctuation is also punctuation that survives a fast read by eye. VoiceOver on iOS, TalkBack on Android and Narrator on Windows all announce these dots as short pauses; at the most verbose punctuation setting each dot is named, which is slower but never confusing, and a braille display shows it as a literal character."
+          "body": "Read the examples out loud: each line is a sentence with pauses, not a string of symbols. That matters for voice assistants and for any visitor who listens to a profile instead of looking at it. Emoji are announced as words — books, seedling, laptop — before the sentence continues, which is why the examples never put more than one at the start of a line. That is the bar the recipes in Aesthetic Bio Maker are held to: if the styled text cannot be read as speech, the recipe is too heavy for a bio."
+        },
+        {
+          "title": "What a screen reader does with the dots",
+          "body": "VoiceOver on iOS, TalkBack on Android and Narrator on Windows all announce these dots as short pauses; at the most verbose punctuation setting each dot is named, which is slower but never confusing, and a braille display shows it as a literal character. Even a visitor who never switches sound on benefits: narration-friendly punctuation is also punctuation that survives a fast read by eye."
         },
         {
           "title": "How the character counts were measured",
-          "body": "Each example shows the count the editor reports: one for every letter, digit, symbol, space and line break. A profile's own counter may disagree — Instagram and TikTok both weigh some emoji as more than one character — so treat these numbers as planning figures, not guarantees. It is why every example stops well short of its field's limit: Instagram's bio allows 150 characters, TikTok's 80, X's 160 and Discord's About Me 190, and none of the styled drafts comes close enough for a stricter count to matter. If your profile's own counter disagrees with the editor by more than two or three characters, trust the smaller number: the stricter counter is the one that can reject the paste."
+          "body": "Each example shows the count Aesthetic Bio Maker reports: one for every letter, digit, symbol, space and line break. A profile's own counter may disagree — Instagram and TikTok both weigh some emoji as more than one character — so treat these numbers as planning figures, not guarantees. It is why every example stops well short of its field's limit: Instagram's bio allows 150 characters, TikTok's 80, X's 160 and Discord's About Me 190, and none of the styled drafts comes close enough for a stricter count to matter. If your profile's own counter disagrees with the editor by more than two or three characters, trust the smaller number: the stricter counter is the one that can reject the paste."
         },
         {
           "title": "Matching a recipe to your own draft",
-          "body": "Use the examples as starting points, not templates to copy word for word. If your bio is a list of interests, the dotted one-line recipes transfer directly; if it is two short sentences about what you do, the Instagram shape — one interest per line, one decoration at most — is the closer fit. Swap the emoji for one from your own life and keep the punctuation, and the recipe still holds. Paste your draft into the editor and the styled result appears beside the plain one, so the comparison these examples make happens on your own text. A recipe is a shape, not a personality: the personality comes from the facts you choose, so keep the strongest concrete detail you have and let the styling stay quiet around it."
+          "body": "Use the examples as starting points, not templates to copy word for word. If your bio is a list of interests, the dotted one-line recipes transfer directly; if it is two short sentences about what you do, the Instagram shape — one interest per line, one decoration at most — is the closer fit. Swap the emoji for one from your own life and keep the punctuation, and the recipe still holds. Paste your draft into Aesthetic Bio Maker and the styled result appears beside the plain one, so the comparison these examples make happens on your own text. A recipe is a shape, not a personality: the personality comes from the facts you choose, so keep the strongest concrete detail you have and let the styling stay quiet around it."
         },
         {
           "title": "Where a plain draft comes from",
@@ -238,11 +280,218 @@
         },
         {
           "title": "Aging and maintenance",
-          "body": "Styling has a shelf life too. Apps redesign their profile pages; fonts get replaced; a glyph that rendered last year can vanish in a system update. The recipes here age well because they contain nothing exotic to break, but your own draft still deserves an occasional re-check: paste it into the editor after a major platform update, confirm the count, and glance at the result on a phone you did not style it on. Two minutes of maintenance protects an introduction that works on your behalf every single day."
+          "body": "Styling has a shelf life too. Apps redesign their profile pages; fonts get replaced; a glyph that rendered last year can vanish in a system update. The recipes here age well because they contain nothing exotic to break, but your own draft still deserves an occasional re-check: paste it into Aesthetic Bio Maker after a major platform update, confirm the count, and glance at the result on a phone you did not style it on. Two minutes of maintenance protects an introduction that works on your behalf every single day."
         },
         {
           "title": "Where a bio shows up besides your profile",
-          "body": "Bios do their work in more places than the profile page. Search results show the first line under your display name; follow suggestions squeeze the bio into a card small enough to sit between two buttons; a shared profile link draws a preview card on messaging apps from the same text; and a QR code on a conference badge or a market stall sends people to a page they will judge on that same introduction. Each surface clips differently — a suggestion card may keep only the first forty or so characters, a preview card wraps by width, and search bolds whichever words matched the query. The examples above are planned for the worst of these surfaces: the facts that matter sit in the first line of every one, so a clipped version still introduces you. Verify your own surfaces after pasting: search your handle logged out, share your profile link into a chat, and read the card it draws."
+          "body": "Bios do their work in more places than the profile page. Search results show the first line under your display name; follow suggestions squeeze the bio into a card small enough to sit between two buttons; a shared profile link draws a preview card on messaging apps from the same text; and a QR code on a conference badge or a market stall sends people to a page they will judge on that same introduction. The examples above are planned for the worst of these surfaces: the facts that matter sit in the first line of every one, so a clipped version still introduces you."
+        },
+        {
+          "title": "Verify your own surfaces",
+          "body": "Each surface clips differently — a suggestion card may keep only the first forty or so characters, a preview card wraps by width, and search bolds whichever words matched the query. Verify yours after pasting: search your handle logged out, share your profile link into a chat, and read the card it draws."
+        }
+      ],
+      "stepTables": [
+        {
+          "caption": "What each example's decorations do in a screen reader",
+          "columns": [
+            "Example",
+            "Emoji announced as",
+            "Dots read as"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Instagram, two lines",
+                "Books, then a seedling, before the text continues",
+                "Short pauses; named one by one at the most verbose setting"
+              ]
+            },
+            {
+              "cells": [
+                "TikTok, one line",
+                "None — the line carries no emoji",
+                "Short pauses between the three facts"
+              ]
+            },
+            {
+              "cells": [
+                "Discord, one line",
+                "Laptop, announced as a word",
+                "One short pause between the two halves"
+              ]
+            },
+            {
+              "cells": [
+                "X, dotted one line",
+                "None — the line carries no emoji",
+                "Punctuation, not a word: dotted and plain drafts sound identical"
+              ]
+            },
+            {
+              "cells": [
+                "Instagram, plain",
+                "None — the line carries no emoji",
+                "No dots; ordinary periods, handled cleanly at any verbosity"
+              ]
+            }
+          ]
+        },
+        {
+          "caption": "Styled draft against each field's planning limit",
+          "columns": [
+            "Field",
+            "Planning limit",
+            "Styled draft",
+            "Headroom"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Instagram bio",
+                "150 characters",
+                "109",
+                "41"
+              ]
+            },
+            {
+              "cells": [
+                "TikTok bio",
+                "80 characters",
+                "53",
+                "27"
+              ]
+            },
+            {
+              "cells": [
+                "X bio",
+                "160 characters",
+                "56",
+                "104"
+              ]
+            },
+            {
+              "cells": [
+                "Discord About Me",
+                "190 characters",
+                "42",
+                "148"
+              ]
+            }
+          ]
+        },
+        {
+          "caption": "Swap a vague adjective for the noun behind it",
+          "columns": [
+            "Vague adjective",
+            "Concrete swap"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "creative",
+                "the pottery wheel in your garage"
+              ]
+            },
+            {
+              "cells": [
+                "passionate",
+                "three cats, two marathons"
+              ]
+            },
+            {
+              "cells": [
+                "quirky",
+                "the chess opening that keeps beating you"
+              ]
+            },
+            {
+              "cells": [
+                "stuck",
+                "the bouldering grade you are stuck on"
+              ]
+            }
+          ]
+        },
+        {
+          "caption": "Separators in a short bio, and what each one reads as",
+          "columns": [
+            "Separator",
+            "Reads as",
+            "Verdict"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Middle dot",
+                "Short, symmetrical, unambiguous",
+                "The default"
+              ]
+            },
+            {
+              "cells": [
+                "Period",
+                "A staccato, headline feel",
+                "Used by the plain example"
+              ]
+            },
+            {
+              "cells": [
+                "En dash",
+                "A pause with more breath",
+                "Also survives a paste"
+              ]
+            },
+            {
+              "cells": [
+                "Tilde",
+                "Casual; suits a hobby list",
+                "Also survives a paste"
+              ]
+            },
+            {
+              "cells": [
+                "Slash",
+                "Compresses a list into one word-shape",
+                "Also survives a paste"
+              ]
+            },
+            {
+              "cells": [
+                "Comma",
+                "A style of its own",
+                "Two characters cheaper than the dots"
+              ]
+            },
+            {
+              "cells": [
+                "Semicolon",
+                "Promises clauses that never follow",
+                "Skip it in a short bio"
+              ]
+            },
+            {
+              "cells": [
+                "Underscore or asterisk",
+                "May be treated as formatting, not punctuation",
+                "Skip it"
+              ]
+            }
+          ]
+        }
+      ],
+      "intro": [
+        {
+          "title": "Decoration stays inside what the field does",
+          "body": "Each example keeps its decoration inside what that platform's bio field actually does with pasted text, so nothing here is only true inside the editor."
+        },
+        {
+          "title": "Read the note under each example",
+          "body": "Read the styled line first, then the note under it: what survives a paste, what the line sounds like spoken aloud, how many characters the styling spends, and what assistive technology does with each flourish."
+        },
+        {
+          "title": "Then try the recipes on your own draft",
+          "body": "The table underneath sums the profile fields up side by side. Paste your own draft into Aesthetic Bio Maker above, try the recipes against it, and keep the one whose compromises you can live with."
         }
       ]
     },
@@ -261,7 +510,7 @@
         },
         {
           "title": "Preview honestly",
-          "body": "The live preview here is a browser simulation of a profile, not your account and not your device. It catches length and spacing mistakes before you paste, which is most of them, but it cannot show how your exact phone renders a rare symbol. The paste-and-reopen check in the next section is the only verification that counts."
+          "body": "The live preview in Aesthetic Bio Maker is a browser simulation of a profile, not your account and not your device. It catches length and spacing mistakes before you paste, which is most of them, but it cannot show how your exact phone renders a rare symbol. The paste-and-reopen check in the next section is the only verification that counts."
         }
       ],
       "table": {
@@ -329,7 +578,7 @@
       "steps": [
         {
           "title": "1. Copy the finished text",
-          "body": "The copy button writes the exact styled text, including symbols and line breaks, to your clipboard using the standard browser clipboard method, which works in every major browser on secure pages. Paste it straight into your profile editor; do not retype it, because retyping is where symbols get dropped."
+          "body": "The copy button in Aesthetic Bio Maker writes the exact styled text, including symbols and line breaks, to your clipboard using the standard browser clipboard method, which works in every major browser on secure pages. Paste it straight into your profile editor; do not retype it, because retyping is where symbols get dropped."
         },
         {
           "title": "2. Download or share",
@@ -343,7 +592,38 @@
           "title": "4. Save and reopen",
           "body": "Save, close the profile, and open it again as a visitor would see it. Read it out loud once. If every line reads the way you wrote it, the bio is done. If a line changed, the troubleshooting section below names the likely cause and the fix."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Pick the save option by where the text has to go",
+        "columns": [
+          "Where the text has to go",
+          "Use",
+          "Why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Into the profile field now",
+              "Copy",
+              "The exact styled text, symbols and line breaks included"
+            ]
+          },
+          {
+            "cells": [
+              "Onto a device you keep",
+              "Download",
+              "Survives a lost phone or a fresh install"
+            ]
+          },
+          {
+            "cells": [
+              "Into a second profile or a chat",
+              "Share",
+              "The device's own share sheet, with copy and download as fallback"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "troubleshooting",
@@ -375,7 +655,7 @@
     {
       "id": "closing",
       "title": "Style your bio now",
-      "body": "The editor at the top of this page is ready. Paste your draft, style it, and take the finished text with you."
+      "body": "The Aesthetic Bio Maker editor at the top of this page is ready. Paste your draft, style it, and take the finished text with you."
     }
   ],
   "faq": [

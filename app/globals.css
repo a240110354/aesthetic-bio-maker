@@ -452,3 +452,66 @@ main h1 {
   color: var(--text-muted);
 }
 
+
+/* Narrow screens: wide label tables stack, with each column name shown above
+   its value, so no header cell wraps one word per line. */
+@media (max-width: 560px) {
+  .ab-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .ab-table table,
+  .ab-table tbody,
+  .ab-table tr,
+  .ab-table td {
+    display: block;
+  }
+  .ab-table tbody tr + tr {
+    margin-top: 1rem;
+  }
+  .ab-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 0.125rem;
+  }
+}
+
+/* The paste-and-reopen check drawn as a flow between the two FAQ halves:
+   filled surfaces and scale, no rules or boxes with hairlines. */
+.ab-flow {
+  margin: 2.25rem 0;
+}
+.ab-flow-steps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+  margin: 0;
+  padding: 0;
+}
+.ab-flow-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+.ab-flow-step {
+  background: var(--surface-alt);
+  border-radius: var(--radius-control);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ab-flow-arrow {
+  color: var(--text-muted);
+  font-size: 1rem;
+  flex: none;
+}

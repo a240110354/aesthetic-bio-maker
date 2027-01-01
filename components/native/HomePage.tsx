@@ -2,6 +2,7 @@
 // render in content.sections order; the worked example carries the style
 // trade-offs as its side column; the FAQ sits before the one closing action
 // that returns to the tool (the approved composition order).
+import { Fragment } from "react";
 import { Closing, Faq, HeroTool, Points, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { formatMessage, uiStringsFor, type UiStrings } from "@/lib/ui-strings";
@@ -31,7 +32,7 @@ function LimitsTable({ table, t }: { table: PageTable; t: UiStrings }) {
                 {row.cells.map((cell, cellIndex) => {
                   const isStatusCell = cellIndex === row.cells.length - 1 && !cell && row.status;
                   return (
-                    <td key={cellIndex} data-status={isStatusCell ? row.status : undefined}>
+                    <td key={cellIndex} data-label={columns[cellIndex]} data-status={isStatusCell ? row.status : undefined}>
                       {isStatusCell
                         ? row.status === "working"
                           ? t.statusWorking
@@ -97,9 +98,15 @@ function HomeSection({ section, next, t }: { section: PageSection; next?: PageSe
           {section.table ? <LimitsTable table={section.table} t={t} /> : null}
         </Section>
       );
-    case "aesthetic-bio-examples":
+    case "aesthetic-bio-examples": {
+      const stepTables = section.stepTables ?? [];
+      // Two steps per block, with a table after each block, so no run of text
+      // passes more than about a screen without something to land on.
+      const blocks: { title: string; body: string }[][] = [];
+      for (let i = 0; i < steps.length; i += 2) blocks.push(steps.slice(i, i + 2));
       return (
         <Section id={section.id} title={section.title} lead={section.body}>
+          {section.intro ? <Points items={section.intro} /> : null}
           <div className="ab-examples">
             {(section.examples ?? []).map((example) => (
               <figure key={example.platform} className="ab-example">
@@ -114,13 +121,20 @@ function HomeSection({ section, next, t }: { section: PageSection; next?: PageSe
             ))}
           </div>
           {section.table ? <LimitsTable table={section.table} t={t} /> : null}
-          {steps.length > 0 ? <Points items={steps} /> : null}
+          {blocks.map((block, blockIndex) => (
+            <Fragment key={blockIndex}>
+              <Points items={block} />
+              {stepTables[blockIndex] ? <LimitsTable table={stepTables[blockIndex]} t={t} /> : null}
+            </Fragment>
+          ))}
         </Section>
       );
+    }
     case "save-and-check":
       return (
         <Section id={section.id} title={section.title} lead={section.body}>
           <Points items={steps} ordered />
+          {section.table ? <LimitsTable table={section.table} t={t} /> : null}
         </Section>
       );
     case "troubleshooting":
@@ -147,12 +161,47 @@ function HomeSection({ section, next, t }: { section: PageSection; next?: PageSe
   }
 }
 
+/* The paste-and-reopen check, drawn as a flow: the one test the FAQ answers
+   below keep pointing at, shown once as a picture between the two halves. */
+function ReopenFlow() {
+  const steps = [
+    "Write the draft",
+    "Style it in the editor",
+    "Copy",
+    "Paste into the profile field",
+    "Save",
+    "Close and reopen the profile",
+    "Read it back",
+  ];
+  return (
+    <figure className="ab-flow">
+      <ol className="ab-flow-steps">
+        {steps.map((step, index) => (
+          <li key={step}>
+            <span className="ab-flow-step">{step}</span>
+            {index < steps.length - 1 ? (
+              <span className="ab-flow-arrow" aria-hidden="true">
+                →
+              </span>
+            ) : null}
+          </li>
+        ))}
+      </ol>
+      <figcaption className="ab-example-note">
+        The paste-and-reopen check that several answers below rely on, end to end: it is the test that decides whether a styled bio survives a real profile save.
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = content.sections ?? [];
   const closing = sections.find((section) => section.id === "closing");
   const body = sections.filter((section) => section.id !== "closing");
   const cta = content.ctas?.[0];
+  const faq = content.faq ?? [];
+  const faqMid = Math.ceil(faq.length / 2);
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
@@ -170,9 +219,11 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           if (previous && carriesSideColumn(previous)) return null;
           return <HomeSection key={section.id} section={section} next={body[index + 1]} t={t} />;
         })}
-        {content.faq?.length ? (
+        {faq.length ? (
           <Section id="faq" title={t.faqHeading}>
-            <Faq items={content.faq} />
+            <Faq items={faq.slice(0, faqMid)} />
+            <ReopenFlow />
+            <Faq items={faq.slice(faqMid)} />
           </Section>
         ) : null}
         {closing ? (

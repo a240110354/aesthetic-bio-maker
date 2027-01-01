@@ -59,9 +59,13 @@ export type PageSection = {
   title: string;
   body: string;
   items?: { title: string; body: string }[];
+  /** Short titled points shown between the lead and the section's main body. */
+  intro?: { title: string; body: string }[];
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
+  /** Extra tables interleaved between the steps, two steps at a time. */
+  stepTables?: PageTable[];
   steps?: { title: string; body: string; image?: PageImage }[];
   examples?: { platform: string; style: string; bio: string; count: number; note: string }[];
 };
